@@ -2,7 +2,7 @@ name: FT Scraper
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
           GOOGLE_CREDS: ${{ secrets.GOOGLE_CREDS }}
         run: |
           python actualizar_valores.py
-      
+
       - name: Ping Streamlit
         continue-on-error: true
         run: |
